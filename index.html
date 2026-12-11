@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d14"><meta name="description" content="SQLLab by YASHXCHI — free browser-based SQL playground for students."><title>SQLLab — YASHXCHI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.css">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <a class="brand" href="./" aria-label="SQLLab home"><span class="brand-mark">◈</span><span class="brand-copy"><b>SQL<span>Lab</span></b><small>BY YASHXCHI</small></span></a>
+ <div class="top-context"><span class="live-dot"></span><span>Browser practice environment</span><i></i><span class="db-chip">▣ <span id="dbChipName">StudentDB</span></span></div>
+ <div class="top-right"><span class="engine-pill"><span class="mysql-mark">my</span> MySQL practice mode <span>⌄</span></span><button class="mobile-explorer-toggle" id="mobileExplorerToggle" aria-label="Open database explorer">☰</button></div>
+</header>
+<div class="engine-notice" id="engineNotice"><span>ⓘ</span><span><b>Browser SQL engine:</b> SQLite running locally via WebAssembly. SQLLab now supports multiple virtual databases with CREATE DATABASE, SHOW DATABASES, USE and DROP DATABASE. It is not a MySQL Server instance; MySQL-only features may differ.</span><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+<div class="mobile-tabs"><button class="selected" data-mobile-tab="editor">⌘ Editor</button><button data-mobile-tab="output">▤ Results <em id="mobileCount"></em></button></div>
+<div class="workspace">
+<aside class="explorer" id="explorer">
+ <div class="panel-label"><span>▱ DATABASE EXPLORER</span><button class="close-explorer" id="closeExplorer">×</button></div>
+ <button class="tree-root" id="treeToggle"><span id="treeChevron">⌄</span> ▣ <b id="treeRootName">StudentDB</b><span class="tree-ready"></span></button>
+ <div class="database-picker"><select id="dbSelect" aria-label="Select database"><option>StudentDB</option></select><button id="newDbBtn" title="Create database" aria-label="Create database">＋</button></div>
+ <div class="tree-body" id="treeBody"><div class="tree-section">⌄ ▱ <span>Tables</span><small id="tableCount">3</small></div><div id="schemaTree"></div></div>
+ <div class="explorer-bottom"><div class="engine-state"><span class="green-dot"></span><span id="engineState">Initializing database…</span></div><div class="watermark-small">YASHXCHI <span>·</span> SQL PLAYGROUND</div></div>
+</aside>
+<main class="main-area" id="mainArea">
+<section class="editor-panel" id="editorPanel">
+ <div class="editor-toolbar"><div class="file-tab">▤ <span>Query.sql</span><i></i></div><div class="toolbar-actions"><span class="language-label">SQL</span><button class="soft-btn" id="clearBtn">× <span>Clear</span></button><button class="soft-btn" id="exampleBtn">↶ <span>Example</span></button><button class="run-btn" id="runBtn">▶ <span id="runLabel">Run</span><kbd>Ctrl ↵</kbd></button></div></div>
+ <div class="editor-host" id="editor"></div><div class="editor-status"><span>⌘ MySQL syntax highlighting</span><span id="lineInfo">Ln 5</span><span class="editor-watermark">YASHXCHI</span></div>
+ <div class="examples-strip"><span class="examples-label">ϟ QUICK START</span><div class="example-chips" id="exampleChips"></div></div>
+</section>
+<section class="output-panel" id="outputPanel">
+ <div class="output-toolbar"><div class="output-tabs"><button class="active" data-output-tab="results">▤ Results</button><button data-output-tab="messages">▣ Messages</button></div><div class="output-tools"><span class="result-meta" id="resultMeta"></span><button class="export-btn" id="exportBtn" hidden>↓ CSV</button><button class="reset-btn" id="resetBtn">↶ Reset DB</button></div></div>
+ <div class="output-content" id="outputContent"><div class="empty-results"><div class="empty-symbol">▤</div><b>Your query results will appear here</b><span>Write a query and press Run to execute it in your browser.</span><button id="tryShowTables">Try SHOW TABLES →</button></div></div>
+</section>
+</main>
+</div>
+<footer class="statusbar"><div><span class="green-dot"></span><span id="footerState">Loading</span><i></i>MySQL learning syntax<i></i>Local browser database<i></i>No account required</div><div class="footer-brand">BUILT FOR STUDENTS <b>·</b> YASHXCHI</div></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script src="./src/app.js"></script>
+</body></html>
