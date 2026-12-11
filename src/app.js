@@ -99,8 +99,60 @@
   function exportCsv(){const r=lastResults[activeResult];if(!r)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[r.columns.map(q).join(','),...r.rows.map(row=>row.map(q).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sqllab-results.csv';a.click();URL.revokeObjectURL(a.href);}
   function setMobileTab(tab){mobileTab=tab;document.querySelectorAll('[data-mobile-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.mobileTab===tab));$('mainArea').classList.toggle('show-output',tab==='output');}
   async function reset(){const isStarter=activeDatabase==='StudentDB';if(!confirm(isStarter?'Reset StudentDB to the original sample data? All changes in this database will be lost.':`Clear all tables and data in '${activeDatabase}'? This cannot be undone.`))return;setBusy(true);try{const SQL=window.SQLModule;db.close();db=new SQL.Database();registerFunctions(db);if(isStarter)db.exec(seed);await persist();lastReport=null;lastResults=[];window.sqlLabError='';renderSchema();renderResults();showTab('results');}catch(e){setError(e.message);showTab('messages');}finally{setBusy(false);}}
-  function initMonaco(){return new Promise((resolve,reject)=>{if(!window.require){reject(Error('Monaco Editor failed to load. Check your internet connection and refresh.'));return;}const vs='https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';window.MonacoEnvironment={getWorkerUrl:()=>`data:text/javascript;charset=utf-8,${encodeURIComponent(`importScripts('${vs}/base/worker/workerMain.js');`)}`};window.require.config({paths:{vs}});window.require(['vs/editor/editor.main','vs/basic-languages/sql/sql.contribution'],()=>{editor=monaco.editor.create($('editor'),{value:STARTER,language:'sql',theme:'vs-dark',fontSize:14,minimap:{enabled:false},scrollBeyondLastLine:false,wordWrap:'on',automaticLayout:true,lineNumbers:'on',renderLineHighlight:'all',padding:{top:18,bottom:18},tabSize:4,insertSpaces:true,suggestOnTriggerCharacters:true,quickSuggestions:true,bracketPairColorization:{enabled:true},fontFamily:'DM Mono,Consolas,monospace',fontLigatures:true,overviewRulerBorder:false,hideCursorInOverviewRuler:true,scrollbar:{verticalScrollbarSize:8,horizontalScrollbarSize:8}});editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.Enter,execute);editor.onDidChangeModelContent(()=>{$('lineInfo').textContent=`Ln ${editor.getPosition().lineNumber}, Col ${editor.getPosition().column}`;});monaco.languages.registerCompletionItemProvider('sql',{provideCompletionItems:()=>({suggestions:['SELECT','FROM','WHERE','INSERT INTO','UPDATE','DELETE FROM','CREATE TABLE','ALTER TABLE','DROP TABLE','JOIN','LEFT JOIN','RIGHT JOIN','GROUP BY','ORDER BY','HAVING','UNION ALL','LIMIT','CREATE DATABASE','DROP DATABASE','SHOW DATABASES','SHOW TABLES','USE','DESCRIBE'].map((label,i)=>({label,kind:monaco.languages.CompletionItemKind.Keyword,insertText:label,sortText:String(i).padStart(2,'0')}))})});resolve();});});}
+  function registerSqlLanguage(){
+    const languages=monaco.languages.getLanguages();
+    if(!languages.some(x=>x.id==='sql'))monaco.languages.register({id:'sql',extensions:['.sql'],aliases:['SQL','sql']});
+    monaco.languages.setMonarchTokensProvider('sql',{
+      ignoreCase:true,
+      tokenizer:{
+        root:[
+          [/--.*$/, 'comment'], [/#.*$/, 'comment'], [/\/\*/, {token:'comment', next:'@comment'}],
+          [/'([^'\\]|\\.)*'/, 'string'], [/\"([^\"\\]|\\.)*\"/, 'string'],
+          [/`[^`]*`/, 'identifier'],
+          [/\b(select|from|where|and|or|not|null|is|in|between|like|as|distinct|insert|into|values|update|set|delete|create|database|schema|table|alter|drop|show|use|describe|desc|primary|key|foreign|references|unique|default|auto_increment|int|integer|bigint|smallint|tinyint|varchar|char|text|decimal|float|double|date|datetime|timestamp|join|inner|left|right|outer|on|group|by|having|order|asc|desc|limit|offset|union|all|case|when|then|else|end|count|sum|avg|min|max|index|view|if|exists|cascade|constraint)\b/, 'keyword'],
+          [/\b(true|false)\b/, 'constant'], [/\b\d+(?:\.\d+)?\b/, 'number'],
+          [/[a-zA-Z_][\w$]*/, 'identifier'], [/[;,.()]/, 'delimiter'], [/[*=<>!+\-/%]+/, 'operator']
+        ],
+        comment:[[/\*\//,{token:'comment',next:'@pop'}],[/./,'comment']]
+      }
+    });
+  }
+  function initMonaco(){return new Promise((resolve,reject)=>{
+    if(!window.require){reject(Error('Monaco Editor failed to load. Check your internet connection and refresh.'));return;}
+    const vs='https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';
+    window.MonacoEnvironment={getWorkerUrl:()=>`data:text/javascript;charset=utf-8,${encodeURIComponent(`importScripts('${vs}/base/worker/workerMain.js');`)}`};
+    window.require.config({paths:{vs}});
+    window.require(['vs/editor/editor.main'],()=>{
+      registerSqlLanguage();
+      editor=monaco.editor.create($('editor'),{value:STARTER,language:'sql',theme:'vs-dark',fontSize:14,minimap:{enabled:false},scrollBeyondLastLine:false,wordWrap:'on',automaticLayout:true,lineNumbers:'on',renderLineHighlight:'all',padding:{top:18,bottom:18},tabSize:4,insertSpaces:true,suggestOnTriggerCharacters:true,quickSuggestions:true,bracketPairColorization:{enabled:true},fontFamily:'DM Mono,Consolas,monospace',fontLigatures:true,overviewRulerBorder:false,hideCursorInOverviewRuler:true,scrollbar:{verticalScrollbarSize:8,horizontalScrollbarSize:8}});
+      editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.Enter,execute);
+      editor.onDidChangeModelContent(()=>{$('lineInfo').textContent=`Ln ${editor.getPosition().lineNumber}, Col ${editor.getPosition().column}`;});
+      monaco.languages.registerCompletionItemProvider('sql',{provideCompletionItems:()=>({suggestions:['SELECT','FROM','WHERE','INSERT INTO','UPDATE','DELETE FROM','CREATE TABLE','ALTER TABLE','DROP TABLE','JOIN','LEFT JOIN','RIGHT JOIN','GROUP BY','ORDER BY','HAVING','UNION ALL','LIMIT','CREATE DATABASE','DROP DATABASE','SHOW DATABASES','SHOW TABLES','USE','DESCRIBE'].map((label,i)=>({label,kind:monaco.languages.CompletionItemKind.Keyword,insertText:label,sortText:String(i).padStart(2,'0')}))})});
+      resolve();
+    },reject);
+  });}
+  function initFallbackEditor(){
+    const host=$('editor');
+    host.innerHTML='';
+    const area=document.createElement('textarea');
+    area.className='fallback-sql-editor';
+    area.spellcheck=false;
+    area.value=STARTER;
+    area.setAttribute('aria-label','SQL query editor');
+    host.appendChild(area);
+    editor={
+      getValue:()=>area.value,
+      setValue:value=>{area.value=value;area.dispatchEvent(new Event('input'));},
+      focus:()=>area.focus(),
+      addCommand:()=>{},
+      onDidChangeModelContent:()=>{},
+      getPosition:()=>({lineNumber:area.value.slice(0,area.selectionStart).split('\\n').length,column:area.selectionStart-(area.value.lastIndexOf('\\n',area.selectionStart-1)+1)+1})
+    };
+    area.addEventListener('input',()=>{$('lineInfo').textContent=`Ln ${editor.getPosition().lineNumber}, Col ${editor.getPosition().column}`;});
+    area.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();execute();}});
+    $('engineState').textContent='Database ready · basic editor fallback';
+  }
   function bind(){examples.slice(0,6).forEach(([label,sql])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>setSql(sql);$('exampleChips').appendChild(b);});$('runBtn').onclick=execute;$('newDbBtn').onclick=async()=>{const name=prompt('New database name (letters, numbers and underscore):');if(!name)return;try{await createDatabase(name.trim());await switchDatabase(name.trim());renderSchema();setError('');lastReport={messages:[`Database '${name.trim()}' created and selected.`],elapsedMs:0};showTab('messages');}catch(e){setError(e.message);showTab('messages');}};$('dbSelect').onchange=async e=>{try{await switchDatabase(e.target.value);$('engineState').textContent=`Using ${activeDatabase}`;}catch(err){setError(err.message);showTab('messages');}};$('clearBtn').onclick=()=>setSql('');$('exampleBtn').onclick=()=>setSql(STARTER);$('resetBtn').onclick=reset;$('exportBtn').onclick=exportCsv;$('dismissNotice').onclick=()=>$('engineNotice').remove();$('mobileExplorerToggle').onclick=()=>$('explorer').classList.toggle('mobile-open');$('closeExplorer').onclick=()=>$('explorer').classList.remove('mobile-open');$('treeToggle').onclick=()=>{$('treeBody').hidden=!$('treeBody').hidden;$('treeChevron').textContent=$('treeBody').hidden?'›':'⌄';};$('tryShowTables').onclick=()=>setSql('SHOW TABLES;');document.querySelectorAll('[data-output-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.outputTab));document.querySelectorAll('[data-mobile-tab]').forEach(b=>b.onclick=()=>setMobileTab(b.dataset.mobileTab));}
-  async function start(){bind();try{await initDb();await initMonaco();renderSchema();ready=true;setBusy(false);$('engineState').textContent='Local database ready';$('footerState').textContent='Ready';}catch(e){$('engineState').textContent='Engine load failed';$('footerState').textContent='Offline / load error';$('outputContent').innerHTML=`<div class="messages-view"><span class="error-label">⚠ STARTUP ERROR</span><pre>${esc(e.message||String(e))}</pre><pre>Check your internet connection and reload. SQLLab downloads the editor and WebAssembly engine from public CDNs.</pre></div>`;}}
+  async function start(){bind();try{await initDb();try{await initMonaco();}catch(editorError){console.error('Monaco editor failed; using built-in editor fallback.',editorError);initFallbackEditor();lastReport={messages:[`Monaco could not load: ${editorError.message||editorError}. SQLLab switched to its built-in editor so you can continue practicing.`],elapsedMs:0};showTab('messages');}renderSchema();ready=true;setBusy(false);if(!$('engineState').textContent.includes('fallback'))$('engineState').textContent='Local database ready';$('footerState').textContent='Ready';}catch(e){$('engineState').textContent='Engine load failed';$('footerState').textContent='Offline / load error';$('outputContent').innerHTML=`<div class="messages-view"><span class="error-label">⚠ STARTUP ERROR</span><pre>${esc(e.message||String(e))}</pre><pre>Check your internet connection and reload. SQLLab downloads the SQL WebAssembly engine from a public CDN.</pre></div>`;}}
   start();
 })();

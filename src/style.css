@@ -6,3 +6,7 @@
 .mobile-tabs em{font-style:normal;background:#20354c;color:#a9d7ff;border-radius:8px;padding:1px 5px;font-size:8px}
 .database-picker{display:flex;gap:6px;padding:0 12px 10px 24px}.database-picker select{min-width:0;flex:1;height:29px;padding:0 8px;border:1px solid #2b394b;border-radius:5px;background:#111b28;color:#c7d7e8;font:10px Inter,sans-serif}.database-picker button{width:30px;height:29px;border:1px solid #347cb5;border-radius:5px;background:#142b41;color:#8bc8ff;font-size:19px;line-height:1}.database-picker button:hover{background:#1b3b58;color:#fff}
 @media(max-width:760px){.database-picker{padding-left:15px;padding-right:15px}.database-picker select{height:34px}.database-picker button{height:34px;width:36px}}
+
+/* Resilient plain-text editor used only if Monaco's CDN is unavailable. */
+.fallback-sql-editor{display:block;width:100%;height:100%;resize:none;border:0;outline:0;padding:18px 20px;background:#0b111a;color:#d8e6f5;font:14px/1.65 'DM Mono',Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}
+.fallback-sql-editor::selection{background:#24517a}

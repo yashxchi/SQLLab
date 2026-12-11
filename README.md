@@ -12,7 +12,7 @@ Features such as stored procedures, triggers with MySQL-specific syntax, events,
 
 ## Features
 
-- Monaco Editor via public CDN: SQL highlighting, line numbers, indentation, autocomplete, Ctrl/Cmd + Enter.
+- Monaco Editor via public CDN: SQL highlighting (registered locally to avoid a missing CDN SQL-contribution module), line numbers, indentation, autocomplete, Ctrl/Cmd + Enter. If Monaco cannot load, a built-in SQL text editor fallback keeps the workspace usable.
 - Real SQLite WASM execution in the browser; no mock result generator.
 - MySQL-learning compatibility for common classroom statements.
 - Multiple independent virtual databases per browser profile.
