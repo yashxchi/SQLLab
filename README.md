@@ -83,3 +83,15 @@ SQLLab-YASHXCHI/
 ```
 
 **Brand:** SQLLab · Built for students · YASHXCHI
+
+
+## Mobile performance update
+
+- Phones and touch devices use a lightweight native SQL textarea editor instead of downloading Monaco.
+- A large persistent Run Query action is available at the bottom of the mobile editor.
+- Enter inserts a newline; Ctrl+Enter runs a query when a physical keyboard is connected.
+- Desktop continues to use Monaco, loaded only on desktop.
+- SQL engine initialization and editor initialization are started concurrently.
+- Mobile result tables support touch horizontal scrolling.
+
+This project still executes SQLite compiled to WebAssembly with MySQL-learning compatibility commands; it is not a MySQL Server instance.

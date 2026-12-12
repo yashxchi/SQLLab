@@ -10,3 +10,82 @@
 /* Resilient plain-text editor used only if Monaco's CDN is unavailable. */
 .fallback-sql-editor{display:block;width:100%;height:100%;resize:none;border:0;outline:0;padding:18px 20px;background:#0b111a;color:#d8e6f5;font:14px/1.65 'DM Mono',Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}
 .fallback-sql-editor::selection{background:#24517a}
+
+/* Mobile-first interaction and speed improvements */
+.mobile-run-dock{display:none}
+@media(max-width:760px){
+ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+ .app-shell{height:100dvh;min-height:0;max-height:100dvh;padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+ .topbar{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+ .workspace{min-height:0;flex:1;overflow:hidden}.main-area{min-height:0;overflow:hidden}.editor-panel{min-height:0;overflow:hidden}.editor-host{min-height:0;flex:1}#editor{min-height:0}
+ .fallback-sql-editor{padding:14px 13px 24px;font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;-webkit-overflow-scrolling:touch;tab-size:4;touch-action:pan-x pan-y}
+ .editor-toolbar{padding:0 9px}.toolbar-actions{gap:6px}.soft-btn{min-height:36px;padding:0 9px;font-size:11px}.run-btn{min-height:36px;padding:0 13px;font-size:12px}.run-btn kbd{display:none}
+ .editor-status{height:23px}.examples-strip{min-height:43px;padding:6px 9px}.example-chips button{min-height:30px;padding:6px 10px;font-size:10px}
+ .mobile-run-dock{display:flex;flex:none;gap:9px;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#101a27;border-top:1px solid #29394c}
+ .mobile-run-button{flex:1;min-height:46px;border:1px solid #3998e8;border-radius:9px;background:linear-gradient(180deg,#278fe8,#176bb8);color:#fff;font:700 14px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 14px #1379cf30;touch-action:manipulation}
+ .mobile-run-button small{font:10px Inter,system-ui,sans-serif;color:#d4eaff;font-weight:500}
+ .mobile-clear-button{min-width:72px;min-height:46px;border:1px solid #35475c;border-radius:9px;background:#182535;color:#c3d2e2;font:600 12px Inter,system-ui,sans-serif;touch-action:manipulation}
+ .output-panel{min-height:0;overflow:hidden}.output-content,.table-scroll{overflow:auto;-webkit-overflow-scrolling:touch}.results-table th,.results-table td{padding:11px 12px;font-size:11px}.output-toolbar{padding:0 9px}.reset-btn,.export-btn{min-height:34px}.statusbar{display:none}
+}
+@media(max-width:380px){.brand-copy small{font-size:7px}.engine-pill{max-width:130px}.mobile-run-button small{display:none}.mobile-clear-button{min-width:62px}}
+
+/* SQL Server Management Studio-inspired final workspace polish */
+.ssms-menubar{height:27px;flex:none;display:flex;align-items:center;gap:0;padding:0 14px;background:#111923;border-bottom:1px solid #253243;color:#aebdcd;font-size:10px}
+.ssms-menubar>span:not(.menu-session){height:100%;display:flex;align-items:center;padding:0 10px;cursor:default}
+.ssms-menubar>span:not(.menu-session):hover{background:#1c2a3b;color:#e5f1fc}
+.menu-spacer,.connection-spacer{flex:1}
+.menu-session{font-size:9px;color:#687b91;letter-spacing:.35px}
+.ssms-connectionbar{height:31px;flex:none;display:flex;align-items:center;gap:18px;padding:0 15px;background:#0e151f;border-bottom:1px solid #202c3a;color:#8ea0b4;font-size:9px}
+.connection-status,.connection-target{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.connection-status b{color:#9ce2bf;font-weight:600}.connection-separator{color:#405066}
+.connection-target{height:21px;padding:0 8px;border:1px solid #2a3a4d;border-radius:4px;background:#131f2d}
+.connection-target b{color:#d3e5f5;font-weight:600}.connection-icon{color:#68b6f5}
+.connection-profile{font-size:8px;letter-spacing:1px;color:#5f7186;font-weight:700}
+.editor-panel{height:58%;}
+.editor-context{margin-left:13px;color:#71849a;font-size:9px;white-space:nowrap}
+.editor-context b{color:#a9bfd5;font-weight:600}
+.query-file-icon{color:#78baf0}
+.output-toolbar{background:#121b27}
+.output-tabs button{font-weight:600;letter-spacing:.1px}
+.results-table th{box-shadow:0 1px 0 #29394c}
+.results-table tbody tr:nth-child(even){background:#0e1722}
+.results-table tbody tr:nth-child(even):hover,.results-table tbody tr:hover{background:#17283a}
+.table-node{position:relative}
+.table-select{min-height:29px}
+.column-list button{min-height:24px}
+button:focus-visible,select:focus-visible{outline:2px solid #55aaf0;outline-offset:2px}
+#editor .monaco-editor,.fallback-sql-editor{touch-action:pan-x pan-y}
+@media(max-width:800px){.ssms-menubar{padding:0 8px;height:25px}.ssms-menubar>span:not(.menu-session){padding:0 8px}.ssms-connectionbar{height:29px;padding:0 10px;gap:10px}.connection-profile{display:none}}
+@media(max-width:600px){
+ .ssms-menubar{display:none}
+ .ssms-connectionbar{height:27px;gap:8px;padding:0 10px;font-size:8px}
+ .connection-target{height:20px;padding:0 6px}
+ .connection-profile{display:none}
+ .editor-panel{height:100%}
+ .editor-context{display:none}
+ .file-tab{font-size:10px}
+ .editor-toolbar{height:46px}
+ .toolbar-actions{gap:5px}
+ .soft-btn,.run-btn{min-height:38px}
+ .mobile-run-dock{padding-top:9px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .mobile-run-button,.mobile-clear-button{min-height:49px}
+ .mobile-tabs{height:43px}
+ .mobile-tabs button{font-size:11px;min-width:68px;justify-content:center}
+ .output-toolbar{height:46px}
+ .output-tabs button{font-size:10px}
+ .result-meta{font-size:9px}
+ .reset-btn,.export-btn{min-height:36px}
+ .results-table th{position:sticky;top:0}
+ .empty-results{padding:20px}
+ .engine-notice{max-height:52px;overflow:auto}
+}
+@media(max-width:380px){
+ .ssms-connectionbar{font-size:7px}
+ .connection-status{gap:5px}
+ .engine-pill{max-width:125px}
+ .editor-toolbar{padding:0 5px}
+ .toolbar-actions{gap:3px}
+ .soft-btn{padding:0 6px}
+ .run-btn{padding:0 9px}
+ .mobile-run-button{font-size:13px}
+}
