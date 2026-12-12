@@ -96,3 +96,39 @@ button:focus-visible,select:focus-visible{outline:2px solid #55aaf0;outline-offs
 .history-view{padding:12px;display:flex;flex-direction:column;gap:9px}.history-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#d9e8f8;font-size:11px}.history-heading span{color:#8092a7;font-size:9px}.history-heading button{margin-left:auto;border:1px solid #3b4858;border-radius:5px;background:#172333;color:#b7c8da;padding:6px 9px;font-size:9px}.history-item{border:1px solid #26374b;border-radius:7px;background:#101a27;padding:10px;display:grid;gap:7px}.history-item-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.history-status{font-size:9px;font-weight:800;letter-spacing:.5px}.history-status.ok{color:#65d9a7}.history-status.bad{color:#ff8989}.history-item time,.history-mode{font-size:9px;color:#8192a7}.history-item pre{margin:0;padding:9px;background:#0b121c;border-radius:5px;color:#c7d7e8;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.55 'DM Mono',monospace}.history-detail{color:#8294a9;font-size:9px;overflow-wrap:anywhere}.history-item>button{justify-self:start;border:0;background:none;color:#79bdf3;padding:3px 0;font-size:10px}
 .query-picker-backdrop[hidden]{display:none}.query-picker-backdrop{position:fixed;inset:0;z-index:100;background:#02060bd9;display:grid;place-items:start center;padding:12vh 14px 20px}.query-picker{width:min(620px,100%);max-height:75vh;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #344961;border-radius:11px;background:#101a27;box-shadow:0 24px 80px #000b}.query-picker-head{display:flex;align-items:center;justify-content:space-between;color:#e0edf9;font-size:13px}.query-picker-head button{border:0;background:none;color:#a9bbce;font-size:22px}.query-picker input{height:40px;padding:0 11px;border:1px solid #354b63;border-radius:6px;background:#0a121d;color:#e1edf9;font:12px Inter,sans-serif;outline:none}.query-picker input:focus{border-color:#4b9cdb}.query-picker-list{overflow:auto;display:flex;flex-direction:column;gap:4px}.query-picker-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:9px;border:1px solid transparent;border-radius:6px;background:#142131;color:#cbdced;text-align:left}.query-picker-item.active,.query-picker-item:hover{border-color:#3c83bb;background:#1a3047}.query-picker-item b{font-size:10px}.query-picker-item code{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8da4bc;font:10px 'DM Mono',monospace}.query-picker-hint{color:#7e91a7;font-size:9px}
 @media(max-width:600px){.query-picker-backdrop{padding-top:8vh}.query-picker{max-height:82vh}.history-view{padding:9px}}
+
+
+/* Mobile SQL workflow: thumb-friendly, clearly labelled action rail */
+@media(max-width:760px){
+  .mobile-run-dock{
+    display:flex;align-items:stretch;gap:8px;
+    overflow-x:auto;overflow-y:hidden;
+    padding:9px 12px calc(10px + env(safe-area-inset-bottom));
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:#405a75 transparent;
+  }
+  .mobile-run-button,.mobile-action-button,.mobile-clear-button{
+    min-height:48px;flex:0 0 auto;scroll-snap-align:start;
+    font-size:11px;white-space:nowrap;touch-action:manipulation;
+  }
+  .mobile-run-button{min-width:138px}
+  .mobile-action-button{min-width:100px;padding:0 12px}
+  #mobileHistoryBtn{min-width:116px;border-color:#37628a;color:#b9dcfa;background:#152b40}
+  #mobileSelectQueryBtn{border-color:#477b9f;color:#c5e7ff}
+  #mobileFixBtn{border-color:#725d37;color:#f0d8a7;background:#292316}
+  .mobile-clear-button{min-width:66px}
+  .mobile-run-dock button:active{transform:translateY(1px)}
+  .history-view{padding:10px;gap:10px}
+  .history-item{padding:11px;gap:8px}
+  .history-item pre{font-size:12px;line-height:1.6;max-height:180px;overflow:auto}
+  .query-picker{width:100%;padding:12px}
+  .query-picker-item{min-height:54px;padding:11px}
+  .query-picker-hint{position:sticky;bottom:0;padding:8px 2px;background:#101a27}
+}
+@media(max-width:380px){
+  .mobile-run-dock{gap:7px;padding-left:9px;padding-right:9px}
+  .mobile-run-button{min-width:124px}
+  .mobile-action-button{min-width:92px;padding:0 10px;font-size:10px}
+}
